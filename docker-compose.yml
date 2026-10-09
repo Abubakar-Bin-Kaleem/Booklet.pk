@@ -1,0 +1,59 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: booklet-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: booklet
+    networks:
+      - booklet-net
+    # Expose only to the internal network in production. Uncomment to debug:
+    # ports:
+    #   - "27017:27017"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+    container_name: booklet-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Override DB host to the compose service name.
+      MONGODB_URI: mongodb://mongo:27017/booklet
+    depends_on:
+      - mongo
+    networks:
+      - booklet-net
+    expose:
+      - "3000"
+
+  nginx:
+    image: nginx:alpine
+    container_name: booklet-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/booklet.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - certbot_www:/var/www/certbot:ro
+    depends_on:
+      - app
+    networks:
+      - booklet-net
+
+volumes:
+  mongo_data:
+  certbot_www:
+
+networks:
+  booklet-net:
+    driver: bridge

@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.gitignore
+npm-debug.log
+README.md
+.env
+.env.local
+.env*.local
+Dockerfile
+.dockerignore
+docker-compose.yml
+nginx
+ecosystem.config.js
+*.log
+.DS_Store
+coverage

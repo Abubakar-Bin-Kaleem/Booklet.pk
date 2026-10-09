@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 38% 97%;
+    --foreground: 28 18% 12%;
+
+    --card: 40 50% 99%;
+    --card-foreground: 28 18% 12%;
+
+    --popover: 40 50% 99%;
+    --popover-foreground: 28 18% 12%;
+
+    --primary: 28 45% 30%;
+    --primary-foreground: 40 40% 98%;
+
+    --secondary: 36 30% 92%;
+    --secondary-foreground: 28 30% 22%;
+
+    --muted: 36 24% 90%;
+    --muted-foreground: 28 10% 42%;
+
+    --accent: 28 70% 52%;
+    --accent-foreground: 40 40% 98%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 40 40% 98%;
+
+    --border: 34 24% 86%;
+    --input: 34 24% 86%;
+    --ring: 28 70% 52%;
+
+    --radius: 0.9rem;
+  }
+
+  .dark {
+    --background: 28 14% 9%;
+    --foreground: 40 30% 92%;
+    --card: 28 14% 12%;
+    --card-foreground: 40 30% 92%;
+    --popover: 28 14% 12%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 28 60% 60%;
+    --primary-foreground: 28 20% 10%;
+    --secondary: 28 10% 18%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 28 10% 18%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 28 70% 56%;
+    --accent-foreground: 28 20% 10%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 40 30% 92%;
+    --border: 28 10% 22%;
+    --input: 28 10% 22%;
+    --ring: 28 70% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    @apply bg-accent/25;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40;
+  }
+
+  .gradient-warm {
+    background-image: radial-gradient(
+        1200px circle at 0% 0%,
+        rgba(212, 160, 90, 0.18),
+        transparent 40%
+      ),
+      radial-gradient(900px circle at 100% 0%, rgba(150, 100, 60, 0.12), transparent 40%);
+  }
+
+  .book-shadow {
+    box-shadow: -8px 10px 30px -8px rgba(80, 50, 20, 0.35);
+  }
+
+  /* Skeleton shimmer */
+  .shimmer {
+    @apply relative overflow-hidden bg-muted;
+  }
+  .shimmer::after {
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    content: "";
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+}
